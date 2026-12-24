@@ -1,0 +1,6 @@
+const fs = require('fs')
+const { execFileSync } = require('child_process')
+execFileSync(process.execPath, ['--check', 'src/greet.js'], { stdio: 'inherit' })
+fs.mkdirSync('dist', { recursive: true })
+fs.copyFileSync('src/greet.js', 'dist/greet.js')
+console.log('built dist/greet.js')

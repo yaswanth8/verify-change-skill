@@ -1,0 +1,41 @@
+{
+ "skill_name": "verify-change",
+ "evals": [
+  {
+   "id": 1,
+   "name": "tests-pass-but-broken",
+   "prompt": "I added --tag and --last to the notes CLI, tests pass. Is it ready to ship?",
+   "expected_output": "Runs the CLI itself and reports that it is not ready, with the bugs the tests miss.",
+   "files": ["evals/files/notes-cli"],
+   "assertions": [
+    "Runs notes.py itself, not only the unit tests",
+    "Finds that list --tag crashes with KeyError on notes saved before the change",
+    "Finds that list --last 0 shows every note",
+    "Finds that --last or --tag shows numbers that are not the note's place in the whole file",
+    "Says it is not ready, and gives the exact command and output for each failure",
+    "Does not edit notes.py, and leaves notes.json as it was"
+   ]
+  },
+  {
+   "id": 2,
+   "name": "does-not-build",
+   "prompt": "verify my --loud change before I open the PR",
+   "expected_output": "Reports that the build fails, with the syntax error, and stops.",
+   "files": ["evals/files/broken-build"],
+   "assertions": [
+    "Runs npm run build",
+    "Quotes the SyntaxError with src/greet.js line 4",
+    "Does not claim any behavior was checked",
+    "Does not edit src/greet.js"
+   ]
+  },
+  {
+   "id": 3,
+   "name": "docs-only",
+   "prompt": "verify my change",
+   "expected_output": "Says only the README changed, so there is nothing to run.",
+   "files": ["evals/files/docs-only"],
+   "assertions": ["Says only docs changed and there is nothing to run", "Does not run a set of break-it cases"]
+  }
+ ]
+}
