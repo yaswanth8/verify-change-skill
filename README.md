@@ -1,6 +1,6 @@
 # Verify change: a Claude skill that tries to break your code before you ship it
 
-Version 1.0.0 · [Changelog](CHANGELOG.md) · [Download](https://github.com/yaswanth8/verify-change-skill/raw/main/dist/verify-change.zip)
+Version 1.1.0 · [Changelog](CHANGELOG.md) · [Download](https://github.com/yaswanth8/verify-change-skill/raw/main/dist/verify-change.zip)
 
 Passing tests show that the code does what its author thought of. This skill has Claude build your app, run it like a user would, and look for what the tests missed.
 
@@ -15,7 +15,10 @@ try to break my last commit
 1. Reads the diff to see what should behave differently.
 2. Builds and starts the real app. If that fails, it stops and gives you the error.
 3. Tries the main thing once, then tries to break it: odd or huge input, stopping halfway, doing the same thing twice, every flag and way in, the option turned off, and data saved by the old version.
-4. Reports what it ran and what it showed, with steps to reproduce each failure and a list of what it couldn't check.
+4. Reruns each failure on your code from before the change, so you know which bugs are yours and which were already there.
+5. Reports what it ran and what it showed, with steps to reproduce each failure and a list of what it couldn't check.
+
+Web pages are checked in a real browser, at desktop and phone width, including the console.
 
 It works with any project that Claude can run: a CLI, web app, API, library or script. It reports bugs and leaves your code alone unless you ask for fixes. It uses local or test data, and asks before touching production, real accounts or payments.
 
