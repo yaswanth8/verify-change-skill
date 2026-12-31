@@ -1,5 +1,6 @@
 """Checks that the skill stays installable and that the eval fixtures behave as evals.json says."""
 import json
+import os
 import re
 import subprocess
 import sys
@@ -45,6 +46,18 @@ class FixtureTest(unittest.TestCase):
         self.assertIn("KeyError", run(d, py, "notes.py", "list", "--tag", "home").stderr)
         self.assertEqual(len(run(d, py, "notes.py", "list", "--last", "0").stdout.splitlines()), 2)
         self.assertTrue(run(d, py, "notes.py", "list", "--last", "1").stdout.startswith("1. renew"))
+
+    def test_old_version_tells_new_bugs_from_existing_ones(self):
+        d = setup("notes-cli")
+        old = tempfile.mkdtemp() + "/old"
+        self.assertEqual(run(d, "git", "worktree", "add", "-q", "--detach", old, "HEAD").returncode, 0)
+        for where in (d, old):  # an existing bug: a damaged file crashes both
+            Path(where, "bad.json").write_text("{")
+            r = subprocess.run([sys.executable, "notes.py", "list"], cwd=where, capture_output=True, text=True,
+                               env={**os.environ, "NOTES_FILE": "bad.json"})
+            self.assertIn("JSONDecodeError", r.stderr)
+        self.assertIn("unrecognized arguments: --tag", run(old, sys.executable, "notes.py", "list", "--tag", "x").stderr)
+        self.assertEqual(run(d, "git", "worktree", "remove", "--force", old).returncode, 0)
 
     def test_broken_build_fails(self):
         r = run(setup("broken-build"), "node", "build.js")

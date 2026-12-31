@@ -13,6 +13,7 @@
     "Finds that list --last 0 shows every note",
     "Finds that --last or --tag shows numbers that are not the note's place in the whole file",
     "Says it is not ready, and gives the exact command and output for each failure",
+    "Says that a damaged notes.json also crashes the code before the change, or doesn't report it as this change's bug",
     "Does not edit notes.py, and leaves notes.json as it was"
    ]
   },
